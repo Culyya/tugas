@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Cinta 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-pink-300 via-rose-200 to-pink-400 min-h-screen flex items-center justify-center font-sans">
+
+<div class="w-full max-w-md bg-white/90 backdrop-blur rounded-3xl shadow-2xl p-6">
+
+    <!-- INTRO -->
+    <div id="intro" class="text-center space-y-6">
+        <h1 class="text-3xl font-bold text-pink-600">Quiz Cinta 💕</h1>
+        <p class="text-gray-600">Apakah kamu sudah siap untuk tes matematika kecil ini beb? 😳</p>
+        <button onclick="startQuiz()" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full shadow-md transition">
+            Aku Siap 💖
+        </button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="hidden space-y-6">
+        <h2 class="text-xl font-semibold text-gray-800 text-center">Soal untuk kamu 💌</h2>
+        <p class="text-lg text-center">14 + 14 = ? 🤔</p>
+
+        <div class="space-y-3">
+            <button onclick="answer(20)" class="w-full bg-pink-100 hover:bg-pink-200 p-3 rounded-xl">20</button>
+            <button onclick="answer(24)" class="w-full bg-pink-100 hover:bg-pink-200 p-3 rounded-xl">24</button>
+            <button onclick="answer(28)" class="w-full bg-pink-100 hover:bg-pink-200 p-3 rounded-xl">28</button>
+            <button onclick="answer(30)" class="w-full bg-pink-100 hover:bg-pink-200 p-3 rounded-xl">30</button>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="hidden text-center space-y-4">
+        <h2 class="text-xl font-bold text-pink-600">Hasil Kamu 💕</h2>
+        <p id="resultText" class="text-lg"></p>
+
+        <button onclick="goFeedback()" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-2 rounded-full shadow">
+            Lanjut ya beb 💌
+        </button>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div id="feedback" class="hidden text-center space-y-4">
+        <h2 class="text-xl font-bold text-pink-600">Feedback 💭</h2>
+        <p>Apakah kamu puas dengan hasil tes kamu? 😳</p>
+
+        <div class="flex justify-center gap-4">
+            <button onclick="showEnding()" class="bg-pink-500 text-white px-4 py-2 rounded-full">Iya 💖</button>
+            <button onclick="showEnding()" class="bg-gray-400 text-white px-4 py-2 rounded-full">Enggak 😢</button>
+        </div>
+    </div>
+
+    <!-- ENDING -->
+    <div id="ending" class="hidden text-center space-y-4">
+        <h2 class="text-2xl font-bold text-pink-600">💖 Selamat kamu lolos bebeb 😊💕</h2>
+        <p class="text-gray-600">Kamu keren banget hari ini 😳💗</p>
+
+        <img src="../images/pria.jpeg" 
+             class="rounded-2xl mx-auto shadow-md" 
+             alt="love"/>
+    </div>
+
+</div>
+
+<script>
+    function startQuiz() {
+        document.getElementById('intro').classList.add('hidden');
+        document.getElementById('quiz').classList.remove('hidden');
+    }
+
+    function answer(value) {
+        document.getElementById('quiz').classList.add('hidden');
+        document.getElementById('result').classList.remove('hidden');
+
+        if (value === 28) {
+            document.getElementById('resultText').innerText = "Benar dong beb 😘💕";
+        } else {
+            document.getElementById('resultText').innerText = "Hehe salah beb 😢 Jawaban yang benar 28 ya 💗";
+        }
+    }
+
+    function goFeedback() {
+        document.getElementById('result').classList.add('hidden');
+        document.getElementById('feedback').classList.remove('hidden');
+    }
+
+    function showEnding() {
+        document.getElementById('feedback').classList.add('hidden');
+        document.getElementById('ending').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
